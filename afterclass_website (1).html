@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171715">
+<title>AFTERCLASS — Góc học tập</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+:root{--bg:#171715;--panel:#20201d;--panel2:#262621;--paper:#e8e1d3;--muted:#9b988d;--line:#3a3932;--accent:#b8a887;--green:#a7aa8a;--red:#b77e70}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:'Be Vietnam Pro',sans-serif;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.shell{max-width:1180px;margin:auto;padding:0 28px}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font:600 22px 'Playfair Display',serif;letter-spacing:2px}.brand span{color:var(--accent)}
+.brand small{display:block;font:10px 'DM Mono';letter-spacing:3px;color:var(--muted);margin-top:-3px}
+.nav{display:flex;gap:28px;font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.nav a:hover{color:var(--paper)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--paper);padding:8px 12px}
+.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.kicker,.eyebrow{font:11px 'DM Mono';letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+h1{font:500 clamp(48px,7vw,82px)/1.03 'Playfair Display',serif;margin:18px 0 18px;letter-spacing:-2px}
+h1 em{color:var(--accent);font-weight:500}.intro{max-width:560px;color:#b8b4a9;font-size:14px;font-weight:300}
+.hero-note{border-left:1px solid var(--accent);padding:8px 0 8px 22px;color:var(--muted);font:12px/1.9 'DM Mono'}
+.hero-note strong{display:block;color:var(--paper);font:500 19px 'Playfair Display';margin-bottom:6px}
+.rule{height:1px;background:var(--line)}
+.section{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+.section-head h2{font:500 30px 'Playfair Display';margin:5px 0 0}.section-head p{color:var(--muted);font-size:12px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:22px;position:relative;min-height:190px;transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:#77705e}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.tag{font:10px 'DM Mono';letter-spacing:1px;color:var(--accent);border:1px solid #625b4b;padding:5px 8px;text-transform:uppercase}
+.number{font:11px 'DM Mono';color:#77756c}
+.card h3{font:500 22px 'Playfair Display';margin:0 0 8px}.card p{font-size:12px;color:var(--muted);margin:0 0 18px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono';color:#8f8b7f}
+.arrow{color:var(--accent);font-size:17px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:24px}
+.task-form{display:flex;gap:8px;margin:16px 0 18px}
+input,textarea{background:#171715;border:1px solid var(--line);color:var(--paper);padding:11px 12px;outline:none;width:100%;font-size:12px}
+input:focus,textarea:focus{border-color:var(--accent)}
+button.primary{background:var(--accent);border:0;color:#1b1a17;padding:10px 15px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+button.primary:hover{background:#d0c2a3}
+.task-list{display:grid;gap:9px}.task{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.task input{width:15px;height:15px;accent-color:var(--accent)}.task.done span{text-decoration:line-through;color:#77756c}.task button{margin-left:auto;background:none;border:0;color:#77756c;cursor:pointer}
+.empty{font-size:12px;color:#77756c;padding:12px 0}
+.quote{font:italic 24px/1.5 'Playfair Display';color:#d6cbb7;margin:12px 0 18px}.quote-by{font:10px 'DM Mono';color:var(--muted);letter-spacing:1px}
+.notes textarea{min-height:120px;resize:vertical;line-height:1.7}.save-note{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.status{font:10px 'DM Mono';color:var(--green)}
+.schedule{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{border:1px solid var(--line);background:var(--panel);padding:14px 12px;min-height:105px}.day b{font:11px 'DM Mono';color:var(--accent);display:block;margin-bottom:12px}.day span{font-size:11px;color:#b9b5aa}
+.footer{border-top:1px solid var(--line);padding:28px 0 38px;color:#77756c;font:10px 'DM Mono';display:flex;justify-content:space-between;letter-spacing:1px}
+@media(max-width:760px){.shell{padding:0 18px}.nav{display:none}.menu{display:block}.hero{grid-template-columns:1fr;padding:54px 0 38px;gap:24px}.hero-note{max-width:380px}.grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.schedule{grid-template-columns:repeat(2,1fr)}.section{padding:32px 0}.footer{gap:15px;flex-direction:column}}
+
+.lesson-list{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.lesson-row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);font-size:11px;color:#d1ccbf}
+.lesson-no{font:11px 'DM Mono';color:var(--accent)}
+.lesson-mark{font:9px 'DM Mono';color:#77756c}
+@media(max-width:760px){.lesson-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="shell topbar">
+  <a class="brand" href="#">AFTER<span>CLASS</span><small>STUDY ARCHIVE / 2026</small></a>
+  <nav class="nav"><a href="#projects">Dự án</a><a href="#tasks">Việc cần làm</a><a href="#notes">Ghi chú</a><a href="#geography">Địa lí 11</a><a href="#schedule">Thời khóa biểu</a></nav>
+  <button class="menu" onclick="document.querySelector('.nav').style.display=document.querySelector('.nav').style.display==='flex'?'none':'flex'">MENU</button>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><div class="kicker">A quiet place to make progress · Vol. 01</div>
+      <h1>Study hard.<br><em>Stay curious.</em></h1>
+      <p class="intro">Một góc nhỏ để lưu lại bài học, theo dõi dự án và sắp xếp những ngày đi học. Không cần hoàn hảo, chỉ cần tiến lên từng chút một.</p>
+    </div>
+    <aside class="hero-note"><strong>THE STUDENT'S DESK</strong>HỌC TẬP · SÁNG TẠO · KỶ LUẬT<br>Designed for late notes and quiet ambitions.<br><br><span id="today"></span></aside>
+  </section>
+  <div class="rule"></div>
+  <section class="section" id="projects">
+    <div class="section-head"><div><div class="eyebrow">01 / In progress</div><h2>Dự án trường học</h2></div><p>Ý tưởng được biến thành hành động.</p></div>
+    <div class="grid">
+      <article class="card"><div class="card-top"><span class="tag">Kỹ năng sống</span><span class="number">PROJECT / 001</span></div><h3>Rèn luyện bản thân</h3><p>Kỉ luật thép · Khế ước nề nếp &amp; kỉ luật tự giác.</p><div class="card-foot"><span>NHÓM 1 · BÁO CÁO</span><span class="arrow">↗</span></div></article>
+      <article class="card"><div class="card-top"><span class="tag">Địa lí 11</span><span class="number">PROJECT / 002</span></div><h3>Địa lí thế giới</h3><p>Toàn cầu hóa, khu vực và quốc gia; các vấn đề kinh tế - xã hội nổi bật.</p><div class="card-foot"><span>GEOGRAPHY ARCHIVE</span><a class="arrow" href="#geography">↗</a></div></article>
+      <article class="card"><div class="card-top"><span class="tag">English</span><span class="number">PROJECT / 003</span></div><h3>English Speaking</h3><p>Luyện hội thoại, mở rộng vốn từ và xây dựng sự tự tin khi nói.</p><div class="card-foot"><span>LANGUAGE LAB</span><span class="arrow">↗</span></div></article>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <section class="section" id="geography">
+    <div class="section-head"><div><div class="eyebrow">05 / Subject library</div><h2>Địa lí lớp 11</h2></div><p>Tóm tắt kiến thức trọng tâm · Chương trình phổ thông mới</p></div>
+    <div class="grid">
+      <article class="card"><div class="card-top"><span class="tag">Chủ đề 01</span><span class="number">GLOBALIZATION</span></div><h3>Toàn cầu hóa &amp; khu vực hóa</h3><p>Khái niệm, biểu hiện, hệ quả; vai trò của các tổ chức và liên kết kinh tế khu vực.</p><div class="card-foot"><span>KIẾN THỨC NỀN TẢNG</span><span class="arrow">01</span></div></article>
+      <article class="card"><div class="card-top"><span class="tag">Chủ đề 02</span><span class="number">ECONOMY</span></div><h3>Kinh tế thế giới</h3><p>Các ngành kinh tế, chuyển dịch cơ cấu, thương mại, tài chính và dịch vụ.</p><div class="card-foot"><span>PHÂN TÍCH SỐ LIỆU</span><span class="arrow">02</span></div></article>
+      <article class="card"><div class="card-top"><span class="tag">Chủ đề 03</span><span class="number">REGIONS</span></div><h3>Khu vực &amp; quốc gia</h3><p>Đặc điểm tự nhiên, dân cư, xã hội và kinh tế của các khu vực, quốc gia tiêu biểu.</p><div class="card-foot"><span>SO SÁNH ĐỊA LÍ</span><span class="arrow">03</span></div></article>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <div class="eyebrow">Complete syllabus / Mục lục theo SGK</div>
+      <h3 style="font:500 22px 'Playfair Display';margin:8px 0 6px">31 bài học · Địa lí 11</h3>
+      <p style="font-size:11px;color:var(--muted);margin:0 0 14px">Danh sách dưới đây được sắp theo mục lục SGK Địa lí 11 – Kết nối tri thức với cuộc sống.</p>
+      <div class="lesson-list"><div class="lesson-row"><span class="lesson-no">01</span><span>Sự khác biệt về trình độ phát triển kinh tế – xã hội của các nhóm nước</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">02</span><span>Toàn cầu hoá và khu vực hoá kinh tế</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">03</span><span>Thực hành: Tìm hiểu về cơ hội, thách thức của toàn cầu hoá và khu vực hoá kinh tế</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">04</span><span>Một số tổ chức quốc tế và khu vực, an ninh toàn cầu</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">05</span><span>Thực hành: Viết báo cáo về đặc điểm và biểu hiện của nền kinh tế tri thức</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">06</span><span>Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội khu vực Mỹ La-tinh</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">07</span><span>Kinh tế khu vực Mỹ La-tinh</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">08</span><span>Thực hành: Viết báo cáo về tình hình phát triển kinh tế – xã hội ở Bra-xin</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">09</span><span>Liên minh châu Âu – Một liên kết kinh tế khu vực lớn</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">10</span><span>Thực hành: Viết báo cáo về sự phát triển công nghiệp của Đức</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">11</span><span>Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Đông Nam Á</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">12</span><span>Kinh tế khu vực Đông Nam Á</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">13</span><span>Hiệp hội các quốc gia Đông Nam Á (ASEAN)</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">14</span><span>Thực hành: Tìm hiểu hoạt động kinh tế đối ngoại của Đông Nam Á</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">15</span><span>Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Tây Nam Á</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">16</span><span>Kinh tế khu vực Tây Nam Á</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">17</span><span>Thực hành: Viết báo cáo về vấn đề dầu khí của Tây Nam Á</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">18</span><span>Vị trí địa lí, điều kiện tự nhiên và dân cư Hoa Kỳ</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">19</span><span>Kinh tế Hoa Kỳ</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">20</span><span>Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Liên bang Nga</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">21</span><span>Kinh tế Liên bang Nga</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">22</span><span>Thực hành: Tìm hiểu công nghiệp khai thác dầu khí của Liên bang Nga</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">23</span><span>Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Nhật Bản</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">24</span><span>Kinh tế Nhật Bản</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">25</span><span>Thực hành: Viết báo cáo về hoạt động kinh tế đối ngoại của Nhật Bản</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">26</span><span>Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Trung Quốc</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">27</span><span>Kinh tế Trung Quốc</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">28</span><span>Thực hành: Viết báo cáo về sự thay đổi của kinh tế vùng duyên hải Trung Quốc</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">29</span><span>Thực hành: Tìm hiểu về kinh tế Ô-xtrây-li-a</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">30</span><span>Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Cộng hoà Nam Phi</span><span class="lesson-mark">KNTT</span></div>
+<div class="lesson-row"><span class="lesson-no">31</span><span>Kinh tế Cộng hoà Nam Phi</span><span class="lesson-mark">KNTT</span></div></div>
+    </div>
+
+    <div class="two-col" style="margin-top:14px">
+      <div class="panel">
+        <div class="eyebrow">Quick notes / Ghi nhớ nhanh</div>
+        <h3 style="font:500 22px 'Playfair Display';margin:8px 0 14px">Những ý cần nắm</h3>
+        <div class="task-list">
+          <div class="task"><span>01.</span><span><b>Toàn cầu hóa kinh tế:</b> gia tăng liên kết, phụ thuộc giữa các nền kinh tế.</span></div>
+          <div class="task"><span>02.</span><span><b>Khu vực hóa:</b> các quốc gia trong một khu vực tăng cường hợp tác.</span></div>
+          <div class="task"><span>03.</span><span><b>GDP:</b> tổng giá trị hàng hóa và dịch vụ cuối cùng được tạo ra trong lãnh thổ một nước.</span></div>
+          <div class="task"><span>04.</span><span><b>Cơ cấu kinh tế:</b> thường xem xét theo ngành, thành phần và lãnh thổ.</span></div>
+          <div class="task"><span>05.</span><span><b>Phân tích biểu đồ:</b> đọc tên, đơn vị, mốc thời gian, xu hướng và số liệu nổi bật.</span></div>
+        </div>
+        <p style="font-size:10px;color:var(--muted);margin:14px 0 0">Phạm vi theo SGK Địa lí 11 – Kết nối tri thức với cuộc sống. Phần tóm tắt từng bài sẽ tiếp tục được bổ sung và đối chiếu với sách.</p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Study method / Kỹ năng</div>
+        <h3 style="font:500 22px 'Playfair Display';margin:8px 0 14px">Cách xử lí câu hỏi Địa lí</h3>
+        <div class="task-list">
+          <div class="task"><span class="tag">NHẬN BIẾT</span><span>Xác định khái niệm, đặc điểm, vị trí.</span></div>
+          <div class="task"><span class="tag">GIẢI THÍCH</span><span>Nêu nguyên nhân và dẫn chứng phù hợp.</span></div>
+          <div class="task"><span class="tag">SO SÁNH</span><span>Chọn tiêu chí chung rồi chỉ ra điểm giống, khác.</span></div>
+          <div class="task"><span class="tag">SỐ LIỆU</span><span>Ghi đúng đơn vị, công thức và làm tròn theo yêu cầu.</span></div>
+        </div>
+        <div style="margin-top:18px;padding-top:15px;border-top:1px solid var(--line)">
+          <div class="eyebrow">Mini check</div>
+          <p style="font-size:13px;margin:8px 0">GDP phản ánh điều gì?</p>
+          <select id="geoQuiz" style="width:100%;background:#171715;color:var(--paper);border:1px solid var(--line);padding:10px;font-size:12px">
+            <option value="">Chọn câu trả lời...</option>
+            <option value="a">Tổng giá trị hàng hóa và dịch vụ cuối cùng tạo ra trong lãnh thổ một nước</option>
+            <option value="b">Tổng dân số của một quốc gia</option>
+            <option value="c">Tổng diện tích đất nông nghiệp</option>
+          </select>
+          <button class="primary" id="checkGeo" style="margin-top:9px">KIỂM TRA</button>
+          <div id="geoResult" class="status" style="margin-top:9px" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <section class="section" id="tasks">
+    <div class="section-head"><div><div class="eyebrow">02 / Daily log</div><h2>Bàn làm việc</h2></div><p>Nhiệm vụ nhỏ, kết quả lớn.</p></div>
+    <div class="two-col">
+      <div class="panel"><div class="eyebrow">To-do list</div><form class="task-form" id="taskForm"><input id="taskInput" placeholder="Thêm một việc cần hoàn thành..." maxlength="100" required><button class="primary">THÊM +</button></form><div class="task-list" id="taskList"></div></div>
+      <div class="panel"><div class="eyebrow">A note to self</div><div class="quote">“Great things are done by a series of small things brought together.”</div><div class="quote-by">— VINCENT VAN GOGH</div><p style="font-size:12px;color:var(--muted);margin-top:24px">Đừng để một ngày chưa tốt khiến mình quên mất mục tiêu dài hạn. Nghỉ một chút, rồi bắt đầu lại.</p></div>
+    </div>
+  </section>
+  <div class="rule"></div>
+  <section class="section" id="notes">
+    <div class="section-head"><div><div class="eyebrow">03 / Personal archive</div><h2>Ghi chú nhanh</h2></div><p>Nội dung được lưu trên thiết bị này.</p></div>
+    <div class="panel notes"><textarea id="notesArea" placeholder="Ghi lại công thức, ý tưởng, deadline hoặc điều cần nhớ..."></textarea><div class="save-note"><span class="status" id="saveStatus">READY TO WRITE</span><button class="primary" id="saveNotes">LƯU GHI CHÚ</button></div></div>
+  </section>
+  <div class="rule"></div>
+  <section class="section" id="schedule">
+    <div class="section-head"><div><div class="eyebrow">04 / Weekly rhythm</div><h2>Thời khóa biểu</h2></div><p>Mẫu trống để tự điền lịch học.</p></div>
+    <div class="schedule">
+      <div class="day"><b>MON / T2</b><span>Thêm lịch học...</span></div><div class="day"><b>TUE / T3</b><span>Thêm lịch học...</span></div><div class="day"><b>WED / T4</b><span>Thêm lịch học...</span></div><div class="day"><b>THU / T5</b><span>Thêm lịch học...</span></div><div class="day"><b>FRI / T6</b><span>Thêm lịch học...</span></div><div class="day"><b>SAT / T7</b><span>Thêm lịch học...</span></div><div class="day"><b>SUN / CN</b><span>Ôn tập &amp; nghỉ ngơi</span></div>
+    </div>
+  </section>
+</main>
+<footer class="shell footer"><span>AFTERCLASS © 2026</span><span>MADE FOR THE PROCESS, NOT THE PERFECTION.</span></footer>
+<script>
+const $=s=>document.querySelector(s);
+const date=new Date();$('#today').textContent=date.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
+let tasks=JSON.parse(localStorage.getItem('afterclass_tasks')||'[]');
+function renderTasks(){const list=$('#taskList');list.innerHTML='';if(!tasks.length){list.innerHTML='<div class="empty">Chưa có nhiệm vụ. Thêm việc đầu tiên của bạn nhé.</div>';return}
+tasks.forEach((t,i)=>{const row=document.createElement('label');row.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.addEventListener('change',()=>{tasks[i].done=cb.checked;persistTasks()});const span=document.createElement('span');span.textContent=t.text;const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','Xóa nhiệm vụ');del.addEventListener('click',()=>{tasks.splice(i,1);persistTasks()});row.append(cb,span,del);list.append(row)})}
+function persistTasks(){localStorage.setItem('afterclass_tasks',JSON.stringify(tasks));renderTasks()}
+$('#taskForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#taskInput').value.trim();if(value){tasks.push({text:value,done:false});persistTasks();$('#taskInput').value=''}});
+$('#notesArea').value=localStorage.getItem('afterclass_notes')||'';
+$('#saveNotes').addEventListener('click',()=>{localStorage.setItem('afterclass_notes',$('#notesArea').value);$('#saveStatus').textContent='SAVED · '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});});
+$('#checkGeo').addEventListener('click',()=>{const v=$('#geoQuiz').value;$('#geoResult').textContent=!v?'Hãy chọn một đáp án.':v==='a'?'CHÍNH XÁC · GDP đo quy mô sản xuất của nền kinh tế.':'CHƯA ĐÚNG · Thử đọc lại phần ghi nhớ GDP.';});
+renderTasks();
+</script>
+</body></html>
